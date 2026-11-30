@@ -20,6 +20,7 @@ void printUsage(const char* progName) {
               << "  --optimizer <name>   Optimization strategy\n"
               << "  --max-iter <N>       Maximum iterations (default: 50000)\n"
               << "  --tol <val>          Convergence tolerance (default: 1e-6)\n"
+              << "  --no-display         Skip OpenCV display window (useful for benchmarks/tests)\n"
               << "  --help               Show this help message\n\n";
 
     std::cout << "Registered problems:\n";
@@ -49,6 +50,7 @@ int main(int argc, char** argv) {
     std::string problemStr;
     std::string optimizerStr;
     SolverConfig cfg;
+    bool noDisplay = false;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -63,6 +65,8 @@ int main(int argc, char** argv) {
             cfg.maxIter = std::stoi(argv[++i]);
         } else if (arg == "--tol" && i + 1 < argc) {
             cfg.tol = std::stof(argv[++i]);
+        } else if (arg == "--no-display") {
+            noDisplay = true;
         } else {
             std::cerr << "Error: Unknown or incomplete argument '" << arg << "'.\n";
             printUsage(argv[0]);
@@ -111,7 +115,9 @@ int main(int argc, char** argv) {
         auto proc_time = std::chrono::duration_cast<std::chrono::duration<double>>(t_fin - t_ini);
         std::printf("\nTiempo de procesamiento: %lf segundos.\n", proc_time.count());
 
-        problem->displayResult();
+        if (!noDisplay) {
+            problem->displayResult();
+        }
     } catch (const std::exception& ex) {
         std::cerr << "Error: " << ex.what() << "\n";
         return 1;
