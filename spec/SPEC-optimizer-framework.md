@@ -1,6 +1,6 @@
 # Spec: Optimizer Framework Refactor — V1
 
-> **Status:** proposed  
+> **Status:** implemented, smoke-tested, merged into `main` branch 
 > **Capability map:** [spec/capability-map.md](capability-map.md)
 
 ---
