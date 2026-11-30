@@ -16,8 +16,10 @@
     <ClInclude Include="optimizer\Optimizer.h" />
     <ClInclude Include="optimizer\OptimizerRegistry.h" />
     <ClInclude Include="optimizer\gauss_seidel\GaussSeidelRBCuda.h" />
+    <ClInclude Include="optimizer\gauss_seidel\GaussSeidelRBOMP.h" />
     <ClInclude Include="optimizer\gauss_seidel\GaussSeidelSeq.h" />
     <ClInclude Include="optimizer\jacobi\JacobiCuda.h" />
+    <ClInclude Include="optimizer\jacobi\JacobiOMP.h" />
     <ClInclude Include="optimizer\jacobi\JacobiSeq.h" />
     <ClInclude Include="problem\Problem.h" />
     <ClInclude Include="problem\ProblemRegistry.h" />
@@ -29,8 +31,10 @@
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="optimizer\gauss_seidel\GaussSeidelRBCuda.cpp" />
+    <ClCompile Include="optimizer\gauss_seidel\GaussSeidelRBOMP.cpp" />
     <ClCompile Include="optimizer\gauss_seidel\GaussSeidelSeq.cpp" />
     <ClCompile Include="optimizer\jacobi\JacobiCuda.cpp" />
+    <ClCompile Include="optimizer\jacobi\JacobiOMP.cpp" />
     <ClCompile Include="optimizer\jacobi\JacobiSeq.cpp" />
     <ClCompile Include="problem\ec_quadratic\ECQuadraticMarkov.cpp" />
     <ClCompile Include="problem\laplace\LaplaceEquations.cpp" />
