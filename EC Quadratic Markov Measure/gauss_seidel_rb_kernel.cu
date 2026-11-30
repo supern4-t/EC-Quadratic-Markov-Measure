@@ -7,7 +7,7 @@
 #define TPB 1024
 
 // División techo.
-int iDivUp(int a, int b) {
+static int iDivUp(int a, int b) {
     return ((a % b) != 0) ? (a / b + 1) : (a / b);
 }
 
@@ -28,7 +28,7 @@ __global__ void GSRB_kernel(float* u_kp1_dev, int imageW, int imageH, int ban_RB
     }
 }
 
-__global__ void mse_kernel(float* mse_dev, float* u_kp0_dev, float* u_kp1_dev, long int tam_imag) {
+static __global__ void mse_kernel(float* mse_dev, float* u_kp0_dev, float* u_kp1_dev, long int tam_imag) {
     const long int idx = threadIdx.x + blockDim.x * blockIdx.x;
     if (idx >= tam_imag) return;
     const int s_idx = threadIdx.x;
@@ -50,7 +50,7 @@ __global__ void mse_kernel(float* mse_dev, float* u_kp0_dev, float* u_kp1_dev, l
     }
 }
 
-__global__ void actualizar_kernel(float* u_kp0_dev, float* u_kp1_dev, long int tam_imag) {
+static __global__ void actualizar_kernel(float* u_kp0_dev, float* u_kp1_dev, long int tam_imag) {
     const long int idx = threadIdx.x + blockDim.x * blockIdx.x;
     if (idx >= tam_imag) return;
 

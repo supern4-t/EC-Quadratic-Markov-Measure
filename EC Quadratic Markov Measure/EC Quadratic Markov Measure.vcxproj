@@ -11,18 +11,33 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="gauss_seidel.cpp" />
-    <ClCompile Include="gauss_seidel_rb_main.cpp" />
-    <ClCompile Include="jacobi.cpp" />
-    <ClCompile Include="jacobi_main.cpp" />
+    <ClInclude Include="gauss_seidel_rb_kernel.h" />
+    <ClInclude Include="jacobi_kernel.h" />
+    <ClInclude Include="optimizer\Optimizer.h" />
+    <ClInclude Include="optimizer\OptimizerRegistry.h" />
+    <ClInclude Include="optimizer\gauss_seidel\GaussSeidelRBCuda.h" />
+    <ClInclude Include="optimizer\gauss_seidel\GaussSeidelSeq.h" />
+    <ClInclude Include="optimizer\jacobi\JacobiCuda.h" />
+    <ClInclude Include="optimizer\jacobi\JacobiSeq.h" />
+    <ClInclude Include="problem\Problem.h" />
+    <ClInclude Include="problem\ProblemRegistry.h" />
+    <ClInclude Include="problem\ec_quadratic\ECQuadraticMarkov.h" />
+    <ClInclude Include="problem\laplace\LaplaceEquations.h" />
+    <ClInclude Include="shared\registry.h" />
+    <ClInclude Include="shared\types.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="optimizer\gauss_seidel\GaussSeidelRBCuda.cpp" />
+    <ClCompile Include="optimizer\gauss_seidel\GaussSeidelSeq.cpp" />
+    <ClCompile Include="optimizer\jacobi\JacobiCuda.cpp" />
+    <ClCompile Include="optimizer\jacobi\JacobiSeq.cpp" />
+    <ClCompile Include="problem\ec_quadratic\ECQuadraticMarkov.cpp" />
+    <ClCompile Include="problem\laplace\LaplaceEquations.cpp" />
   </ItemGroup>
   <ItemGroup>
     <CudaCompile Include="gauss_seidel_rb_kernel.cu" />
     <CudaCompile Include="jacobi_kernel.cu" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="gauss_seidel_rb_kernel.h" />
-    <ClInclude Include="jacobi_kernel.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{d6a5986f-7c34-451e-9a17-8b4614273674}</ProjectGuid>
@@ -60,8 +75,10 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <OpenMPSupport>true</OpenMPSupport>
       <PreprocessorDefinitions>WIN32;WIN64;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Program Files\OpenCV\install\include;$(CudaToolkitIncludeDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);C:\Program Files\OpenCV\install\include;$(CudaToolkitIncludeDir)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -86,8 +103,10 @@
       <Optimization>MaxSpeed</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <OpenMPSupport>true</OpenMPSupport>
       <PreprocessorDefinitions>WIN32;WIN64;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Program Files\OpenCV\install\include;$(CudaToolkitIncludeDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);C:\Program Files\OpenCV\install\include;$(CudaToolkitIncludeDir)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
