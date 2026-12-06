@@ -20,11 +20,12 @@ const bool registered = []() {
 
 } // namespace
 
-double ECQuadraticMarkov::eval(int x, int y) {
+double ECQuadraticMarkov::eval(int x, int y, int c) {
     const int W = denoised_image_.cols;
     const int H = denoised_image_.rows;
+    const int C = denoised_image_.channels();
 
-    const float g_val = noisy_image_.ptr<float>(y)[x];
+    const float g_val = noisy_image_.ptr<float>(y)[x * C + c];
 
     double sum = 0.0;
     int count = 0;
@@ -37,7 +38,7 @@ double ECQuadraticMarkov::eval(int x, int y) {
         int nx = x + dx4[k];
         int ny = y + dy4[k];
         if (nx >= 0 && nx < W && ny >= 0 && ny < H) {
-            sum += static_cast<double>(denoised_image_.ptr<float>(ny)[nx]);
+            sum += static_cast<double>(denoised_image_.ptr<float>(ny)[nx * C + c]);
             ++count;
         }
     }
@@ -50,7 +51,7 @@ double ECQuadraticMarkov::eval(int x, int y) {
             int nx = x + dx8[k];
             int ny = y + dy8[k];
             if (nx >= 0 && nx < W && ny >= 0 && ny < H) {
-                sum += static_cast<double>(denoised_image_.ptr<float>(ny)[nx]);
+                sum += static_cast<double>(denoised_image_.ptr<float>(ny)[nx * C + c]);
                 ++count;
             }
         }
@@ -64,15 +65,32 @@ cv::Mat& ECQuadraticMarkov::getGrid() {
     return denoised_image_;
 }
 
-void ECQuadraticMarkov::promptUser() {
-    std::cout << "Introduce la ruta de la imagen de entrada (con ruido):\n";
-    std::getline(std::cin >> std::ws, image_path_);
-
-    cv::Mat loaded = cv::imread(image_path_, cv::IMREAD_GRAYSCALE);
+void ECQuadraticMarkov::loadImage() {
+    cv::Mat loaded = cv::imread(image_path_, cv::IMREAD_COLOR);
     if (loaded.empty()) {
         throw std::runtime_error("No se pudo cargar la imagen: " + image_path_);
     }
-    loaded.convertTo(noisy_image_, CV_32FC1);
+    loaded.convertTo(noisy_image_, CV_32FC3);
+}
+
+void ECQuadraticMarkov::configure(const std::string& inputPath, float lambda, int neighborhood) {
+    image_path_ = inputPath;
+    lambda_ = lambda;
+    neighborhood_ = neighborhood;
+
+    if (lambda_ < 0.0f) {
+        throw std::runtime_error("lambda debe ser >= 0.");
+    }
+    if (neighborhood_ != 4 && neighborhood_ != 8) {
+        throw std::runtime_error("La vecindad debe ser 4 (rho=1) u 8 (rho=sqrt(2)).");
+    }
+    loadImage();
+}
+
+void ECQuadraticMarkov::promptUser() {
+    std::cout << "Introduce la ruta de la imagen de entrada (con ruido):\n";
+    std::getline(std::cin >> std::ws, image_path_);
+    loadImage();
 
     std::cout << "Introduce lambda (peso de suavizado, ej. 1.0) y vecindad (4 u 8):\n";
     if (!(std::cin >> lambda_ >> neighborhood_)) {
@@ -97,10 +115,18 @@ void ECQuadraticMarkov::applyBoundaryConditions() {
     denoised_image_ = noisy_image_.clone();
 }
 
+void ECQuadraticMarkov::saveResult(const std::string& path) {
+    cv::Mat denoised_u8;
+    denoised_image_.convertTo(denoised_u8, CV_8UC3);
+    if (!cv::imwrite(path, denoised_u8)) {
+        throw std::runtime_error("No se pudo guardar la imagen en: " + path);
+    }
+}
+
 void ECQuadraticMarkov::displayResult() {
     cv::Mat noisy_u8, denoised_u8;
-    noisy_image_.convertTo(noisy_u8, CV_8UC1);
-    denoised_image_.convertTo(denoised_u8, CV_8UC1);
+    noisy_image_.convertTo(noisy_u8, CV_8UC3);
+    denoised_image_.convertTo(denoised_u8, CV_8UC3);
 
     cv::imwrite("denoised_output.png", denoised_u8);
     std::cout << "\nImagen suavizada guardada en denoised_output.png\n";

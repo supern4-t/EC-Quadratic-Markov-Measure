@@ -8,7 +8,8 @@ class LaplaceEquations : public Problem {
 public:
     LaplaceEquations(int imageW = 1024, int imageH = 1024);
 
-    double eval(int x, int y) override;
+    ProblemType type() const override { return ProblemType::LaplaceEquations; }
+    double eval(int x, int y, int c = 0) override;
     cv::Mat& getGrid() override;
     void applyBoundaryConditions() override;
     void promptUser() override;

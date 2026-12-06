@@ -80,7 +80,7 @@ LaplaceEquations::LaplaceEquations(int imageW, int imageH)
     heatmap_ = cv::Mat::zeros(imageH_, imageW_, CV_32FC1);
 }
 
-double LaplaceEquations::eval(int x, int y) {
+double LaplaceEquations::eval(int x, int y, int /*c*/) {
     const float* row_up   = heatmap_.ptr<float>(y - 1);
     const float* row_curr = heatmap_.ptr<float>(y);
     const float* row_down = heatmap_.ptr<float>(y + 1);
