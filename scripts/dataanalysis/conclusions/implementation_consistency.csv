@@ -1,0 +1,19 @@
+algorithm_family,experiment_id,max_abs_mse_diff,mean_abs_mse_diff,max_rel_mse_diff
+Jacobi (vs jacobi-seq),jacobi__cpu__l1__n40__e0p0001__conv0,0.0,0.0,0.0
+Jacobi (vs jacobi-seq),jacobi__cuda-b16x16__l1__n40__e0p0001__conv0,1.4096400000000003e-10,5.226243333333332e-11,0.29682818103141506
+Jacobi (vs jacobi-seq),jacobi__cuda-b32x8__l1__n40__e0p0001__conv0,1.4096500000000004e-10,5.226246666666665e-11,0.2968302867334456
+Jacobi (vs jacobi-seq),jacobi__cuda-b8x8__l1__n40__e0p0001__conv0,1.4096400000000003e-10,5.226239999999998e-11,0.29682818103141506
+Jacobi (vs jacobi-seq),jacobi__openmp-t16__l1__n40__e0p0001__conv0,3.606000000000122e-11,1.1507766666666634e-11,0.01879462799215656
+Jacobi (vs jacobi-seq),jacobi__openmp-t1__l1__n40__e0p0001__conv0,0.0,0.0,0.0
+Jacobi (vs jacobi-seq),jacobi__openmp-t2__l1__n40__e0p0001__conv0,1.978999999999999e-11,5.309333333333349e-12,0.012709242241406075
+Jacobi (vs jacobi-seq),jacobi__openmp-t4__l1__n40__e0p0001__conv0,2.42500000000002e-11,8.753733333333292e-12,0.018470901624181513
+Jacobi (vs jacobi-seq),jacobi__openmp-t8__l1__n40__e0p0001__conv0,2.912e-11,1.04560333333333e-11,0.01875763069295947
+Red-Black GS (vs openmp-t1),red-black__cuda-b16x16__l1__n40__e0p0001__conv0,6.22621495e-15,1.996050629366667e-15,
+Red-Black GS (vs openmp-t1),red-black__cuda-b32x8__l1__n40__e0p0001__conv0,6.22621495e-15,1.996050629366667e-15,
+Red-Black GS (vs openmp-t1),red-black__cuda-b8x8__l1__n40__e0p0001__conv0,6.22621495e-15,1.996050629366667e-15,
+Red-Black GS (vs openmp-t1),red-black__openmp-t16__l1__n40__e0p0001__conv0,4.6999999999993664e-20,4.454333333331581e-21,
+Red-Black GS (vs openmp-t1),red-black__openmp-t1__l1__n40__e0p0001__conv0,0.0,0.0,
+Red-Black GS (vs openmp-t1),red-black__openmp-t2__l1__n40__e0p0001__conv0,4.3000000000023576e-20,2.6533333333334087e-21,
+Red-Black GS (vs openmp-t1),red-black__openmp-t4__l1__n40__e0p0001__conv0,4.500000000003327e-20,3.827666666667217e-21,
+Red-Black GS (vs openmp-t1),red-black__openmp-t8__l1__n40__e0p0001__conv0,4.6999999999993664e-20,4.317666666665484e-21,
+Lexicographical GS vs Red-Black GS,gauss-seidel__cpu__l1__n40__e0p0001__conv0,1.012308495e-14,3.704566429366668e-15,
