@@ -59,10 +59,46 @@ foreach ($opt in $Optimizers) {
         -StdinInput $LaplaceInput
 }
 
-# 3. ECQuadraticMarkov stub error path
-Run-Check -Name "ECQuadraticMarkov stub error" `
-    -Arguments @("--problem", "ec-quadratic-markov", "--optimizer", "gauss-seidel-seq") `
-    -ExpectedExitCode 1
+# 3. ECQuadraticMarkov with CPU optimizers (generate a 64x64 noisy PGM image)
+$TestImgPath = Join-Path $env:TEMP "ec_test_noisy.pgm"
+$W = 64
+$H = 64
+$rng = New-Object System.Random(42)
+$pgmLines = New-Object System.Collections.Generic.List[string]
+$pgmLines.Add("P2")
+$pgmLines.Add("$W $H")
+$pgmLines.Add("255")
+for ($y = 0; $y -lt $H; $y++) {
+    $rowVals = for ($x = 0; $x -lt $W; $x++) {
+        $base = if (($x -ge 16 -and $x -lt 48) -and ($y -ge 16 -and $y -lt 48)) { 200 } else { 50 }
+        $noise = $rng.Next(-30, 31)
+        [Math]::Max(0, [Math]::Min(255, $base + $noise))
+    }
+    $pgmLines.Add(($rowVals -join " "))
+}
+[System.IO.File]::WriteAllLines($TestImgPath, $pgmLines)
+
+$CpuOptimizers = @(
+    "gauss-seidel-seq",
+    "jacobi-seq",
+    "gauss-seidel-omp",
+    "jacobi-omp"
+)
+$EcInput4 = "$TestImgPath`n1.0 4"
+foreach ($opt in $CpuOptimizers) {
+    Run-Check -Name "ECQuadraticMarkov (4-vecindad) + $opt (100 iters)" `
+        -Arguments @("--problem", "ec-quadratic-markov", "--optimizer", $opt, "--max-iter", "100", "--no-display") `
+        -ExpectedExitCode 0 `
+        -StdinInput $EcInput4
+}
+
+$EcInput8 = "$TestImgPath`n1.0 8"
+Run-Check -Name "ECQuadraticMarkov (8-vecindad) + gauss-seidel-seq (100 iters)" `
+    -Arguments @("--problem", "ec-quadratic-markov", "--optimizer", "gauss-seidel-seq", "--max-iter", "100", "--no-display") `
+    -ExpectedExitCode 0 `
+    -StdinInput $EcInput8
+
+Remove-Item $TestImgPath -Force -ErrorAction SilentlyContinue
 
 # 4. Unknown optimizer error path
 Run-Check -Name "Unknown optimizer error" `

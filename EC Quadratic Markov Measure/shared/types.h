@@ -23,6 +23,10 @@ struct SolverConfig {
     float tol = 1e-6f;
     int imageW = 1024;
     int imageH = 1024;
+    int threads = 0;           // 0 = OpenMP default
+    int cudaBlockX = 32;
+    int cudaBlockY = 32;
+    bool stopWhenConverged = true;
 };
 
 inline std::string optimizationStrategyToString(OptimizationStrategy strat) {

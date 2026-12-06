@@ -20,7 +20,8 @@ const bool registered = []() {
 cv::Mat& GaussSeidelSeq::run(cv::Mat& grid, Problem& problem, SolverConfig cfg) {
     const int W = grid.cols;
     const int H = grid.rows;
-    const long int tam_imag = static_cast<long int>(W) * H;
+    const int C = grid.channels();
+    const long int tam_elem = static_cast<long int>(W) * H * C;
 
     cv::Mat prev = grid.clone();
     float* u_kp0 = prev.ptr<float>(0);
@@ -29,20 +30,22 @@ cv::Mat& GaussSeidelSeq::run(cv::Mat& grid, Problem& problem, SolverConfig cfg) 
     int k = 0;
     float mse = 1e7f;
 
-    for (k = 0; k < cfg.maxIter && mse > cfg.tol; ++k) {
+    for (k = 0; k < cfg.maxIter && (!cfg.stopWhenConverged || mse > cfg.tol); ++k) {
         for (int i = 1; i < H - 1; ++i) {
             for (int j = 1; j < W - 1; ++j) {
-                u_kp1[static_cast<long int>(i) * W + j] =
-                    static_cast<float>(problem.eval(j, i));
+                for (int c = 0; c < C; ++c) {
+                    u_kp1[(static_cast<long int>(i) * W + j) * C + c] =
+                        static_cast<float>(problem.eval(j, i, c));
+                }
             }
         }
 
         mse = 0.0f;
-        for (long int idx = 0; idx < tam_imag; ++idx) {
+        for (long int idx = 0; idx < tam_elem; ++idx) {
             float diff = u_kp1[idx] - u_kp0[idx];
             mse += diff * diff;
         }
-        mse /= static_cast<float>(tam_imag);
+        mse /= static_cast<float>(tam_elem);
 
         if (k % 5000 == 0) {
             std::printf("\niter: %d, mse: %.10f", k, mse);
@@ -50,12 +53,16 @@ cv::Mat& GaussSeidelSeq::run(cv::Mat& grid, Problem& problem, SolverConfig cfg) 
 
         for (int i = 1; i < H - 1; ++i) {
             for (int j = 1; j < W - 1; ++j) {
-                long int idx = static_cast<long int>(i) * W + j;
-                u_kp0[idx] = u_kp1[idx];
+                for (int c = 0; c < C; ++c) {
+                    long int idx = (static_cast<long int>(i) * W + j) * C + c;
+                    u_kp0[idx] = u_kp1[idx];
+                }
             }
         }
     }
 
+    lastIterations_ = k;
+    lastMse_ = mse;
     std::printf("\nNúmero de Iteraciones: %d, mse: %e", k, mse);
     return grid;
 }
